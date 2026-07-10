@@ -136,11 +136,7 @@ def print_banner_and_menu():
     print(MENU_COLOR + 'What would you like to download? (type the number; type "exit" to quit)' + RESET)
     # only display actual numbered categories
     for k, v in CATEGORIES.items():
-        # Present 'By Genre' (6) as coming soon so users know it's not implemented
-        if k == '6':
-            print(f" {Fore.CYAN}{k}{RESET}. {COMING_SOON_COLOR}{v} (Coming Soon){RESET}")
-        else:
-            print(f" {Fore.CYAN}{k}{RESET}. {v}")
+        print(f" {Fore.CYAN}{k}{RESET}. {v}")
     print(f"")
 
 
@@ -321,6 +317,11 @@ def handle_ringtones_instrumentals():
         print(ERROR_COLOR + f"Invalid choice '{sel}', returning to menu." + RESET)
 
 
+def handle_genre():
+    """Show genre subcategories loaded from data/genre-hits.json."""
+    handle_data_category('data/genre-hits.json', 'By Genre')
+
+
 def main():
     while True:
         # Show banner and menu, get a valid choice
@@ -356,11 +357,9 @@ def main():
             handle_ringtones_instrumentals()
             continue
 
-        # Handle By Genre as 'coming soon'
+        # Handle By Genre
         if choice == '6':
-            clear_below_banner(BANNER, BANNER_COLOR, RESET)
-            print(COMING_SOON_COLOR + '🚧  By Genre is coming soon. This feature is not implemented yet.' + RESET)
-            _ = prompt_choice('\nPress Enter to return to the main menu...')
+            handle_genre()
             continue
 
         # Generic flow for other categories
